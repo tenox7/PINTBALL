@@ -184,7 +184,7 @@ void high_score::FillRows(HWND dialog)
 	}
 }
 
-BOOL CALLBACK high_score::DialogProc(HWND dialog, UINT message, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK high_score::DialogProc(HWND dialog, UINT message, WPARAM wParam, LPARAM lParam)
 {
 	switch (message)
 	{

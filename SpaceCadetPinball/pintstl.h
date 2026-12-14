@@ -21,6 +21,9 @@
 // overloads keep float math in float, as <cmath> does: abs(float) must not
 // call abs(int).
 
+// 64-bit Windows (XP on ARM64 too): msvcrt.dll has the float functions, which the compiler also knows as
+// intrinsics; only round is missing there.
+#ifndef _WIN64
 inline float sqrtf(float x) { return static_cast<float>(sqrt(x)); }
 inline float sinf(float x) { return static_cast<float>(sin(x)); }
 inline float cosf(float x) { return static_cast<float>(cos(x)); }
@@ -37,6 +40,7 @@ inline float fmodf(float x, float y) { return static_cast<float>(fmod(x, y)); }
 inline float fabsf(float x) { return static_cast<float>(fabs(x)); }
 inline float floorf(float x) { return static_cast<float>(floor(x)); }
 inline float ceilf(float x) { return static_cast<float>(ceil(x)); }
+#endif
 inline double round(double x) { return x >= 0.0 ? floor(x + 0.5) : ceil(x - 0.5); }
 inline float roundf(float x) { return static_cast<float>(round(static_cast<double>(x))); }
 

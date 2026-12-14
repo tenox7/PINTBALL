@@ -410,7 +410,7 @@ void options::EndWaiting(HWND dialog, const GameInput* input)
 	UpdateControlTexts(dialog);
 }
 
-BOOL CALLBACK options::ControlDialogProc(HWND dialog, UINT message, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK options::ControlDialogProc(HWND dialog, UINT message, WPARAM wParam, LPARAM lParam)
 {
 	switch (message)
 	{
@@ -450,8 +450,8 @@ BOOL CALLBACK options::ControlDialogProc(HWND dialog, UINT message, WPARAM wPara
 					SendMessageW(button, WM_SETFONT, reinterpret_cast<WPARAM>(font), FALSE);
 					if (column >= 0)
 					{
-						auto oldProc = reinterpret_cast<WNDPROC>(SetWindowLongW(
-							button, GWL_WNDPROC, reinterpret_cast<LONG>(BindingButtonProc)));
+						auto oldProc = reinterpret_cast<WNDPROC>(SetWindowLongPtrW(
+							button, GWLP_WNDPROC, reinterpret_cast<LONG_PTR>(BindingButtonProc)));
 						if (!ButtonProc)
 							ButtonProc = oldProc;
 					}

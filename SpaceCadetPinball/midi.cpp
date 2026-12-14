@@ -206,7 +206,7 @@ bool midi::OpenDevice(const std::string& path)
 	MCI_OPEN_PARMSA openParms{};
 	openParms.lpstrDeviceType = "sequencer";
 	openParms.lpstrElementName = path.c_str();
-	if (mciSendCommandA(0, MCI_OPEN, MCI_OPEN_TYPE | MCI_OPEN_ELEMENT, reinterpret_cast<DWORD>(&openParms)) != 0)
+	if (mciSendCommandA(0, MCI_OPEN, MCI_OPEN_TYPE | MCI_OPEN_ELEMENT, reinterpret_cast<DWORD_PTR>(&openParms)) != 0)
 		return false;
 
 	DeviceId = openParms.wDeviceID;
@@ -217,9 +217,9 @@ bool midi::OpenDevice(const std::string& path)
 bool midi::PlayFromStart()
 {
 	MCI_PLAY_PARMS playParms{};
-	playParms.dwCallback = reinterpret_cast<DWORD>(winmain::MainWindow);
+	playParms.dwCallback = reinterpret_cast<DWORD_PTR>(winmain::MainWindow);
 	playParms.dwFrom = 0;
-	return mciSendCommandA(DeviceId, MCI_PLAY, MCI_FROM | MCI_NOTIFY, reinterpret_cast<DWORD>(&playParms)) == 0;
+	return mciSendCommandA(DeviceId, MCI_PLAY, MCI_FROM | MCI_NOTIFY, reinterpret_cast<DWORD_PTR>(&playParms)) == 0;
 }
 
 void midi::OnMciNotify(WPARAM flags, LPARAM deviceId)
