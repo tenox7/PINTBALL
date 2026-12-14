@@ -13,6 +13,16 @@
 #define STRICT
 #include <windows.h>
 #include <mmsystem.h>
+
+// The pointer-sized types and window words of 64-bit Windows (XP on ARM64). The SDK of NT 4.0 has none of
+// them, and there they are the 32-bit ones: a dialog procedure returns BOOL.
+#ifndef GWLP_WNDPROC
+#define GWLP_WNDPROC GWL_WNDPROC
+#define SetWindowLongPtrW SetWindowLongW
+#define LONG_PTR LONG
+#define DWORD_PTR DWORD
+#define INT_PTR BOOL
+#endif
 // mmsystem.h makes PlaySound a macro, and the game has Sound::PlaySound.
 #undef PlaySound
 

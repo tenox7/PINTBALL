@@ -52,7 +52,7 @@ bool Sound::OpenDevice()
 	if (!MixEvent)
 		return false;
 
-	if (waveOutOpen(&WaveOut, WAVE_MAPPER, &format, reinterpret_cast<DWORD>(MixEvent), 0,
+	if (waveOutOpen(&WaveOut, WAVE_MAPPER, &format, reinterpret_cast<DWORD_PTR>(MixEvent), 0,
 	                CALLBACK_EVENT) != MMSYSERR_NOERROR)
 	{
 		CloseHandle(MixEvent);

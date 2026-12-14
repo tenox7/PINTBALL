@@ -33,6 +33,6 @@ private:
 
 	static void clear_table();
 	static void place_new_score_into(high_score_entry data);
-	static BOOL CALLBACK DialogProc(HWND dialog, UINT message, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK DialogProc(HWND dialog, UINT message, WPARAM wParam, LPARAM lParam);
 	static void FillRows(HWND dialog);
 };

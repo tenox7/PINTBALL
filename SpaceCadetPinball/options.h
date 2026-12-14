@@ -141,7 +141,7 @@ private:
 	static void LoadSettings();
 	static void SaveSettings();
 	static void PostProcessOptions();
-	static BOOL CALLBACK ControlDialogProc(HWND dialog, UINT message, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK ControlDialogProc(HWND dialog, UINT message, WPARAM wParam, LPARAM lParam);
 	static LRESULT CALLBACK BindingButtonProc(HWND button, UINT message, WPARAM wParam, LPARAM lParam);
 	static void UpdateControlTexts(HWND dialog);
 	static void EndWaiting(HWND dialog, const GameInput* input);
